@@ -1,0 +1,26 @@
+package saucedemo.tasks;
+
+import net.serenitybdd.screenplay.Actor;
+import net.serenitybdd.screenplay.Performable;
+import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.Tasks;
+import net.serenitybdd.screenplay.actions.Click;
+import net.serenitybdd.screenplay.waits.WaitUntil;
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isClickable;
+import static saucedemo.userinterfaces.InventoryPage.*;
+import static saucedemo.userinterfaces.CartPage.*;
+
+public class AddProductToCart implements Task {
+    public static Performable fromInventory() {
+        return Tasks.instrumented(AddProductToCart.class);
+    }
+
+    public <T extends Actor> void performAs(T actor) {
+        actor.attemptsTo(
+                WaitUntil.the(ADD_TO_CART_SHIRT_BUTTON, isClickable()).forNoMoreThan(50).seconds(),
+                Click.on(ADD_TO_CART_SHIRT_BUTTON),
+                WaitUntil.the(SELECT_CAR, isClickable()).forNoMoreThan(50).seconds(),
+                Click.on(SELECT_CAR)
+        );
+    }
+}
